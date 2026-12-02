@@ -440,7 +440,8 @@ const dbDel = id=> new Promise((r,j)=>{const q=db.transaction('entries','readwri
 // (Antes havia um token embutido aqui como fallback — é exatamente esse tipo
 // de segredo em repositório público que o GitHub detecta e revoga sozinho,
 // derrubando a sincronização de todo mundo sem aviso. Removido.)
-const PROXY_URL = 'https://coleta-precos-proxy-production.up.railway.app';
+// Desde 02/12/2026 o proxy roda na HostGator (antes: coleta-precos-proxy no Railway).
+const PROXY_URL = 'https://paineis.aprosojams.org.br/api/coleta-precos';
 const REPO_DEFAULT='economia2-cyber/coletadepreco';
 const getCfg = () => ({token:localStorage.getItem('gh_token')||'via-proxy', repo:localStorage.getItem('gh_repo_precos')||REPO_DEFAULT});
 

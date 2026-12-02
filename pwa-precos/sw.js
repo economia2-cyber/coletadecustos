@@ -1,4 +1,4 @@
-const CACHE = 'aprosoja-precos-v31';
+const CACHE = 'aprosoja-precos-v32';
 const FILES = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './Aprosoja-logo.png', './qr-app.png'];
 
 self.addEventListener('install', e => {
@@ -16,7 +16,9 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.url.includes('api.github.com') || e.request.url.includes('.up.railway.app')) return;
+  // Chamadas ao proxy nunca passam pelo cache (senão o app leria preços velhos e o envio daria conflito).
+  if (e.request.url.includes('api.github.com') || e.request.url.includes('.up.railway.app') ||
+      e.request.url.includes('paineis.aprosojams.org.br/api/')) return;
 
   // Página: network-first, senão as atualizações do app nunca chegam a quem
   // já instalou (o cache antigo era servido para sempre — inclusive a versão
