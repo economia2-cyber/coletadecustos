@@ -2384,11 +2384,12 @@ const dbAdd = e=>new Promise((r,j)=>{const q=db.transaction('entries','readwrite
 const dbPut = e=>new Promise((r,j)=>{const q=db.transaction('entries','readwrite').objectStore('entries').put(e);q.onsuccess=()=>r();q.onerror=()=>j(q.error);});
 
 // ─── SYNC (via proxy) ─────────────────────────────────────────────────────────
-// O envio passa por um servidor próprio no Railway (proxy-railway/) que guarda
+// O envio passa por um servidor próprio (desde 02/12/2026 na HostGator, em
+// paineis.aprosojams.org.br/api; antes no Railway, proxy-railway/) que guarda
 // o token do GitHub: nenhum token fica no navegador nem no código público. O
 // token que ficava embutido aqui foi copiado por terceiros e esgotava a cota
 // da conta inteira (out/2026).
-const PROXY_URL = 'https://calculadora-custo-proxy-production.up.railway.app';
+const PROXY_URL = 'https://paineis.aprosojams.org.br/api/calculadora-custo';
 // Restos da configuração antiga (token revogado) guardados nos aparelhos.
 try{ ['gh_token_custo','gh_repo_custo'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
 // Identificador aleatório deste aparelho: junto com o id local do cálculo,
